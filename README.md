@@ -340,6 +340,7 @@ npm test           # 36 个单元测试
 npm run test:e2e   # 用本机 Edge 跑真实扩展 E2E（会打开浏览器）
 npm run icons      # 重新生成图标（需要 Python + Pillow）
 npm run zip        # 打包 release/sitevault-<版本>.zip
+npm run backup     # 提交当前改动并推送到 GitHub（日常备份）
 ```
 
 ### 发布新版本
@@ -349,6 +350,8 @@ npm run release -- patch   # 1.0.0 → 1.0.1，也支持 minor / major / 1.2.3
 ```
 
 发布脚本会检查工作区、运行单元测试、同步 `package.json` / `package-lock.json` / `manifest.json` 的版本号，然后提交、打标签并推送。标签 `vX.Y.Z` 推送后，[Release 工作流](.github/workflows/release.yml) 会自动构建并创建附带 `sitevault-X.Y.Z.zip` 的 GitHub Release。
+
+日常改动不想发版时，用 `npm run backup` 一键提交并推送到 GitHub，相当于把源码备份到远端。
 
 ### 测试覆盖
 
@@ -428,6 +431,7 @@ sitevault/
 │  ├─ e2e.mjs               Playwright + Edge 端到端测试
 │  ├─ make-icons.py         图标生成
 │  ├─ release.mjs           版本号同步 + 提交 + 打标签 + 推送
+│  ├─ backup.mjs            日常改动一键提交并推送
 │  └─ zip.mjs               打包 release
 ├─ tests/                   单元测试与二维码 fixture
 └─ docs/screenshots/        E2E 截图
