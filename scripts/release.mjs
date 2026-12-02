@@ -16,13 +16,19 @@ function fail(message) {
   process.exit(1);
 }
 
-function run(command, args) {
+function run(command, args, options = {}) {
   console.log(`\n$ ${command} ${args.join(' ')}`);
-  const result = spawnSync(command, args, {
-    stdio: 'inherit',
-    shell: process.platform === 'win32',
-  });
+  const result = spawnSync(command, args, { stdio: 'inherit', ...options });
+  if (result.error) fail(`${command} 启动失败：${result.error.message}`);
   if (result.status !== 0) fail(`${command} ${args.join(' ')} 失败（退出码 ${result.status}）`);
+}
+
+function runNpm(args) {
+  if (process.env.npm_execpath) {
+    run(process.execPath, [process.env.npm_execpath, ...args]);
+    return;
+  }
+  run(npm, args, { shell: process.platform === 'win32' });
 }
 
 function git(args, options = {}) {
@@ -88,8 +94,8 @@ try {
 if (tagExists) fail(`标签 v${next} 已存在`);
 
 console.log(`\n发布 ${current} → ${next}\n`);
-run(npm, ['test']);
-run(npm, ['run', 'build']);
+runNpm(['test']);
+runNpm(['run', 'build']);
 
 pkg.version = next;
 manifest.version = next;
