@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>钥匣</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="popup-body">
+  <div id="app">
+    <header class="appbar popup-bar">
+      <div class="brand">
+        <span class="logo" id="brand-logo"></span>
+        <div class="brand-text">
+          <strong>钥匣</strong>
+        </div>
+      </div>
+      <div class="bar-actions">
+        <button class="icon-btn" id="btn-manager" title="打开管理器"></button>
+        <button class="icon-btn" id="btn-lock" title="锁定保险库"></button>
+      </div>
+    </header>
+    <main id="main" class="popup-main"></main>
+    <footer id="footer" class="popup-footer"></footer>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="popup.js"></script>
+</body>
+</html>

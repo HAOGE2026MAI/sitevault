@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>钥匣 · 站点账号与验证码</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="manager.css">
+</head>
+<body>
+  <div id="gate" class="gate" hidden></div>
+
+  <div id="app" hidden>
+    <header class="appbar">
+      <div class="brand">
+        <span class="logo" id="brand-logo"></span>
+        <div class="brand-text">
+          <strong>钥匣</strong>
+        </div>
+      </div>
+      <div class="app-search" id="app-search">
+        <span class="app-search-icon" id="search-icon"></span>
+        <input id="global-search" type="search" placeholder="搜索网站、账号…" autocomplete="off" spellcheck="false">
+        <kbd>Ctrl K</kbd>
+      </div>
+      <div class="app-actions">
+        <button class="btn ghost" id="btn-import"></button>
+        <button class="btn ghost" id="btn-export"></button>
+        <button class="icon-btn" id="btn-settings" title="设置"></button>
+        <button class="icon-btn" id="btn-lock" title="锁定保险库"></button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <span>站点</span>
+          <button class="icon-btn" id="btn-new-site" title="新建账号"></button>
+        </div>
+        <nav id="site-list" class="site-list"></nav>
+        <div class="sidebar-foot" id="vault-stat"></div>
+      </aside>
+
+      <main class="content">
+        <div class="content-head" id="content-head"></div>
+        <div class="account-list" id="account-list"></div>
+      </main>
+
+      <aside class="editor-panel" id="editor-panel"></aside>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="manager.js"></script>
+</body>
+</html>
