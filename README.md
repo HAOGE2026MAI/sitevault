@@ -337,7 +337,8 @@ npm install
 npm run build      # 输出到 dist/
 npm run watch      # 开发时增量构建
 npm test           # 36 个单元测试
-npm run test:e2e   # 用本机 Edge 跑真实扩展 E2E（会打开浏览器）
+npm run test:e2e   # 用本机 Edge 跑真实扩展 E2E（会打开浏览器，结束后自动给截图打码）
+npm run mask-screenshots  # 单独给 docs/screenshots 里的账号信息打码
 npm run icons      # 重新生成图标（需要 Python + Pillow）
 npm run zip        # 打包 release/sitevault-<版本>.zip
 npm run backup     # 提交当前改动并推送到 GitHub（日常备份）
@@ -430,6 +431,7 @@ sitevault/
 ├─ scripts/
 │  ├─ e2e.mjs               Playwright + Edge 端到端测试
 │  ├─ make-icons.py         图标生成
+│  ├─ mask-screenshots.py   E2E 截图打码（账号/邮箱/手机/恢复码/密钥）
 │  ├─ release.mjs           版本号同步 + 提交 + 打标签 + 推送
 │  ├─ backup.mjs            日常改动一键提交并推送
 │  └─ zip.mjs               打包 release

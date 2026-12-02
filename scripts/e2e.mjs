@@ -115,7 +115,7 @@ try {
   await page.fill('#f-username', 'octocat@example.com');
   await page.fill('#f-password', 's3cret-password');
   await page.fill('#f-email', 'octo.personal@example.com');
-  await page.fill('#f-phone', '+86 138 0013 8000');
+  await page.fill('#f-phone', '+86 000 0000 0000');
   await page.fill('#f-recovery', ['AAAA-1111', 'BBBB-2222'].join(String.fromCharCode(10)));
   await page.fill('#f-url', 'https://github.com/login');
   await page.fill('#f-otp', 'JBSWY3DPEHPK3PXP');
@@ -133,7 +133,7 @@ try {
   const contactRow = page.locator('.account-card .account-contact');
   assert.equal(await contactRow.locator('.contact-item').count(), 3);
   assert.match(await contactRow.textContent(), /octo\.personal@example\.com/);
-  assert.match(await contactRow.textContent(), /\+86 138 0013 8000/);
+  assert.match(await contactRow.textContent(), /\+86 000 0000 0000/);
   assert.match(await contactRow.textContent(), /恢复码 2/);
   const otpStrip = page.locator('.account-otp');
   await otpStrip.waitFor();
@@ -221,7 +221,7 @@ try {
     timeout: 5000,
   });
   assert.equal(await page.inputValue('#f-title'), 'Gmail');
-  await page.fill('#f-username', 'me@gmail.com');
+  await page.fill('#f-username', 'me@example.com');
   await page.fill('#f-password', 'gmail-pass');
   await page.click('#btn-save');
   await page.waitForFunction(() => document.querySelectorAll('.account-card').length === 2, null, {
@@ -230,7 +230,7 @@ try {
   const gmailCard = page.locator('.account-card', { hasText: 'Gmail' });
   assert.equal(await gmailCard.locator('.account-no-otp').count(), 1);
   assert.match(await gmailCard.locator('.account-no-otp').textContent(), /未设置 2FA/);
-  assert.match(await gmailCard.locator('.account-username').textContent(), /me@gmail\.com/);
+  assert.match(await gmailCard.locator('.account-username').textContent(), /me@example\.com/);
   assert.match(await gmailCard.locator('.account-sub').textContent(), /google\.com/);
   assert.equal((await gmailCard.locator('.site-tag').textContent()).trim(), 'Gmail');
   assert.equal(await gmailCard.locator('.site-tag-mail').count(), 1);
@@ -313,7 +313,7 @@ try {
   assert.match(githubRowText, /GitHub 工作账号/);
   assert.match(githubRowText, /github\.com/);
   assert.match(githubRowText, /octo\.personal@example\.com/);
-  assert.match(githubRowText, /\+86 138 0013 8000/);
+  assert.match(githubRowText, /\+86 000 0000 0000/);
   assert.match(githubRowText, /2 条/, 'recovery code count');
   assert.match(githubRowText, /6 位 \/ 30s/, '2FA parameters');
   assert.equal((await githubRow.locator('.table-dots').textContent()).trim(), '••••••••');
@@ -508,7 +508,7 @@ try {
   assert.equal(json.entries.length, 4);
   const contactEntry = json.entries.find((entry) => entry.email === 'octo.personal@example.com');
   assert.ok(contactEntry);
-  assert.equal(contactEntry.phone, '+86 138 0013 8000');
+  assert.equal(contactEntry.phone, '+86 000 0000 0000');
   assert.match(contactEntry.recovery, /AAAA-1111/);
   await page.click('.modal-head [data-modal-close]');
   console.log('CSV / JSON export ok');

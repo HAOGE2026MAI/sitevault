@@ -28,6 +28,8 @@ npm run zip
 
 如果改动涉及 UI 或浏览器 API，请至少手工验证一次对应的 popup / 管理器 / 自动填充流程。E2E 依赖本机 Edge，CI 只跑单元测试与构建。
 
+`npm run test:e2e` 结束时会自动运行 `python scripts/mask-screenshots.py`，把账号、邮箱、手机号、恢复码、TOTP 密钥和验证码打码。提交截图前确认没有被还原成未打码版本；也可以单独运行 `npm run mask-screenshots`。
+
 ## 代码约定
 
 - 原生 JavaScript（ES modules）+ esbuild，没有前端框架；新增 UI 尽量复用 `src/ui/common.js`、`modal.js` 和现有样式。

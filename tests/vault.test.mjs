@@ -36,7 +36,7 @@ function otpEntry(overrides = {}) {
     url: 'https://github.com/login',
     notes: '工作账号',
     email: 'octo.personal@example.com',
-    phone: '+86 138 0013 8000',
+    phone: '+86 000 0000 0000',
     recovery: ['AAAA-1111', 'BBBB-2222'].join(String.fromCharCode(10)),
     category: 'dev',
     icon: 'data:image/png;base64,iVBORw0KGgo=',
@@ -71,7 +71,7 @@ test('KDBX round-trip preserves entries, 2FA secrets and unicode', async () => {
   assert.equal(entries[0].url, 'https://github.com/login');
   assert.equal(entries[0].notes, '工作账号');
   assert.equal(entries[0].email, 'octo.personal@example.com');
-  assert.equal(entries[0].phone, '+86 138 0013 8000');
+  assert.equal(entries[0].phone, '+86 000 0000 0000');
   assert.equal(entries[0].recovery, ['AAAA-1111', 'BBBB-2222'].join(String.fromCharCode(10)));
   assert.equal(entries[0].category, 'dev');
   assert.equal(entries[0].icon, 'data:image/png;base64,iVBORw0KGgo=');
@@ -162,7 +162,7 @@ test('merge import deduplicates and keeps group structure', async () => {
 test('CSV import/export round-trip (KeePassXC format)', () => {
   const text = [
     'Group,Title,Username,Password,URL,Notes,TOTP,Icon,Last Modified,Created,Email,Phone,Recovery Codes,Category',
-    'Work,GitHub,octocat,"pa,ss""word""",https://github.com,"line1 line2",otpauth://totp/x?secret=JBSWY3DPEHPK3PXP,0,,,octo@example.com,+86 13800138000,AAAA-1111;BBBB-2222,dev',
+    'Work,GitHub,octocat,"pa,ss""word""",https://github.com,"line1 line2",otpauth://totp/x?secret=JBSWY3DPEHPK3PXP,0,,,octo@example.com,+86 000 0000 0000,AAAA-1111;BBBB-2222,dev',
     'Personal,Mail,me@example.com,secret,https://mail.example.com,,,0,,,,',
   ].join(String.fromCharCode(13, 10));
 
@@ -175,7 +175,7 @@ test('CSV import/export round-trip (KeePassXC format)', () => {
   assert.match(entries[0].notes, /line1 line2/);
   assert.match(entries[0].otp, /^otpauth:\/\//);
   assert.equal(entries[0].email, 'octo@example.com');
-  assert.equal(entries[0].phone, '+86 13800138000');
+  assert.equal(entries[0].phone, '+86 000 0000 0000');
   assert.equal(entries[0].recovery, 'AAAA-1111;BBBB-2222');
   assert.equal(entries[0].category, 'dev');
 
@@ -188,7 +188,7 @@ test('CSV import/export round-trip (KeePassXC format)', () => {
       url: 'https://github.com',
       notes: 'note',
       email: 'octo@example.com',
-      phone: '+86 13800138000',
+      phone: '+86 000 0000 0000',
       recovery: 'AAAA-1111;BBBB-2222',
       category: 'dev',
       otp: { uri: 'otpauth://totp/x?secret=JBSWY3DPEHPK3PXP' },
@@ -200,7 +200,7 @@ test('CSV import/export round-trip (KeePassXC format)', () => {
   assert.equal(reparsed[1][3], 'pa,ss');
   assert.deepEqual(reparsed[0].slice(-4), ['Email', 'Phone', 'Recovery Codes', 'Category']);
   assert.equal(reparsed[1].at(-4), 'octo@example.com');
-  assert.equal(reparsed[1].at(-3), '+86 13800138000');
+  assert.equal(reparsed[1].at(-3), '+86 000 0000 0000');
   assert.equal(reparsed[1].at(-2), 'AAAA-1111;BBBB-2222');
   assert.equal(reparsed[1].at(-1), 'dev');
 });
